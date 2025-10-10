@@ -113,7 +113,7 @@ const SingleStaff = () => {
   };
 
   return (
-    <div className="p-4">
+    <div className="md:p-4">
       <div className="flex flex-row items-center justify-between gap-4 mb-4">
         <h3 className="text-base font-semibold">Attendance History</h3>
         <FaSyncAlt
@@ -124,7 +124,7 @@ const SingleStaff = () => {
         />
       </div>
 
-      <div className="flex flex-col justify-between mb-4 space-y-2 md:flex-row md:items-center md:space-y-0">
+      <div className="flex flex-col justify-between mb-4 space-y-5 md:flex-row md:items-center md:space-y-0">
         <div className="relative w-full md:w-1/3">
           <svg
             className="absolute left-3 top-2.5 text-gray-400 w-5 h-5"
@@ -169,7 +169,7 @@ const SingleStaff = () => {
           )}
         </div>
 
-        <div className="flex flex-col items-center w-full md:flex-row md:space-x-4 md:w-auto">
+        <div className="flex flex-col items-center w-full space-y-5 md:flex-row md:space-x-4 md:w-auto">
           <div className="relative w-full sm:w-36">
             <select
               id="floating_status"

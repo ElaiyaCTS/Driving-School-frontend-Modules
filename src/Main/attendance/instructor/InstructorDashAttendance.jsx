@@ -101,7 +101,7 @@ const InstructorDashAttendance = () => {
   };
 
   return (
-    <div className="p-4">
+    <div className="md:p-4">
       <div className="flex flex-row items-center justify-between gap-4 mb-4">
         <h3 className="text-base font-semibold">Attendance History</h3>
         <FaSyncAlt

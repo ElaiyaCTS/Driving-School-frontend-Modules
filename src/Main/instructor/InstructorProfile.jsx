@@ -66,7 +66,7 @@ const InstructorProfile = () => {
         </div>
 
         <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="w-full h-full min-h-[20rem] md:min-h-[30rem] bg-gray-300 rounded-lg border-2">
+          <div className="w-full h-full min-h-[25rem] md:min-h-[30rem] bg-gray-300 rounded-lg border-2">
             <div className="relative flex flex-col items-center h-full bg-slate-50">
               <div className="h-[30%] md:h-[40%] w-full flex flex-col items-center rounded-t-lg bg-blue-100"></div>
               <div className="h-[70%] md:h-[60%] flex flex-col items-center space-y-8 absolute top-[20%] md:top-[25%]">

@@ -77,7 +77,7 @@ const OwnerPreview = () => {
         {/* Profile + Details */}
         <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
           {/* Profile Image */}
-          <div className="w-full h-full min-h-[20rem] md:min-h-[30rem] bg-gray-300 rounded-lg border-2">
+          <div className="w-full h-full min-h-[25rem] md:min-h-[30rem] bg-gray-300 rounded-lg border-2">
             <div className="relative flex flex-col items-center h-full bg-slate-50">
               <div className="h-[30%] md:h-[40%] w-full flex flex-col items-center rounded-t-lg bg-blue-100"></div>
               <div className="h-[70%] md:h-[60%] flex flex-col items-center space-y-8 absolute top-[20%] md:top-[25%]">
@@ -131,11 +131,11 @@ const OwnerPreview = () => {
                   //     value: moment(owner.updatedAt).format("DD-MM-YYYY"),
                   //   },
                 ].map(({ label, value }) => (
-                  <tr key={label} className="align-top">
-                    <td className="px-4 py-3 text-base font-medium text-gray-700">
+                  <tr key={label} className="align-top ">
+                    <td className="px-4 py-3 text-gray-700 text-basefont-medium">
                       {label}
                     </td>
-                    <td className="px-4 py-3 text-sm">{value || "N/A"}</td>
+                    <td className="px-4 py-3 overflow-auto text-sm text-wrap text">{value || "N/A"}</td>
                   </tr>
                 ))}
               </tbody>

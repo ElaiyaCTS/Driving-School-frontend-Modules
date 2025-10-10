@@ -219,7 +219,7 @@ return (
         (Component, index) => (
           <div
             key={index}
-            className="p-6 space-y-5 border-2 rounded-lg md:p-8"
+            className="space-y-5 border-2 rounded-lg md:p-8"
           >
             <section>
               <Component />

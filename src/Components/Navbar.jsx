@@ -68,19 +68,19 @@ function Navbar({ setSidebarOpen, sidebarOpen }) {
     //   const branchId = getBranchSession()
     removeBranchSession();
     navigate("/owner/dashboard", { replace: true }); // no forward to admin
-    console.log(branchId);
-    console.log(role);
+    // console.log(branchId);
+    // console.log(role);
   };
 
   const handleMyProfile = () => {
-    console.log("branchId",branchId);
+    // console.log("branchId",branchId);
 
-    console.log(
-      "Navigating to profile for role:",
-      role,
-      "and user ID:",
-      user?.user_id
-    );
+    // console.log(
+    //   "Navigating to profile for role:",
+    //   role,
+    //   "and user ID:",
+    //   user?.user_id
+    // );
     if (!user?.user_id) return; // Safety check if user is not available
 
     switch (role) {
