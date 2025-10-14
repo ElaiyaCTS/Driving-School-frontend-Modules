@@ -104,6 +104,8 @@ import PaymentSuccess from "./Components/utils/PaymentSuccess.jsx";
 import SubscriptionValidation from "./Components/utils/SubscriptionValidation.jsx";
 export const URL = import.meta.env.VITE_BACK_URL;
 import ForgotPassword from './PasswordFlow/ForgotPassword.jsx';
+import VerifyOtp from './PasswordFlow/VerifyOtp.jsx';
+import ChangePassword from "./PasswordFlow/ChangePassword.jsx";
 function App() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -124,6 +126,8 @@ function App() {
           <Route path="/" element={<LoginPage />} />
           <Route path="/CreateAccount" element={<CreateAccount />} />
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
+          <Route path="/verify-otp" element={<VerifyOtp />} />
+          <Route path="/change-password" element={<ChangePassword />} />
           <Route path="/pay" element={<SubscriptionPlans />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/payment-failed" element={<PaymentFailed />} />

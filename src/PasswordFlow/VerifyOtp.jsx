@@ -1,69 +1,77 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { useLocation, useNavigate } from "react-router-dom";
+import { URL } from "../App";
 
-const VerifyOtp = ({ setIsOtpVerified, setIsForgotPassword }) => {
+const VerifyOtp = () => {
+  const { state } = useLocation();
+  const navigate = useNavigate();
   const [otp, setOtp] = useState("");
-  const [errors, setErrors] = useState({});
+  const [error, setError] = useState("");
+  const [toast, setToast] = useState("");
 
-  const validateForm = () => {
-    const newErrors = {};
-    if (!otp) {
-      newErrors.otp = "OTP is required.";
-    } else if (otp.length !== 6) {
-      newErrors.otp = "OTP must be 6 digits.";
-    }
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  // 🔒 Redirect if username is missing (page refreshed directly)
+  useEffect(() => {
+    if (!state?.username) navigate("/forgot-password");
+  }, [state, navigate]);
 
-  const handleSubmit = (e) => {
+  const handleVerifyOtp = async (e) => {
     e.preventDefault();
-    if (validateForm()) {
-      setIsOtpVerified(true); 
+    if (!otp) return setError("OTP is required.");
+
+    try {
+      const res = await axios.post(`${URL}/api/user/verify-otp`, {
+        username: state.username,
+        otp,
+      });
+      const resetToken = res.data.resetToken;
+
+      setToast("OTP verified successfully!");
+      setTimeout(() => setToast(""), 2000);
+
+      // 👉 Move to change password and pass resetToken
+      setTimeout(() => navigate("/change-password", { state: { resetToken } }), 2000);
+    //   navigate("/change-password", {
+    //     state: { resetToken },
+    //   });
+    } catch (err) {
+      setError(err.response?.data?.message || "Invalid OTP.");
     }
   };
 
   return (
-    <>
-      <h2 className="text-xl md:text-2xl font-semibold text-center mb-6">
-        Verify OTP
-      </h2>
-      <form onSubmit={handleSubmit} noValidate>
-        <div className="mb-4">
-          <label htmlFor="otp" className="block text-sm font-medium text-gray-700">
-            OTP
-          </label>
+    <div className="flex items-center justify-center min-h-screen bg-white">
+      <div className="w-full max-w-md p-6 bg-gray-100 rounded-md shadow-md">
+        <h2 className="mb-4 text-xl font-bold text-center">Verify OTP</h2>
+
+        <form onSubmit={handleVerifyOtp}>
           <input
             type="text"
-            id="otp"
-            name="otp"
-            maxLength={6}
-            className={`w-full mt-1 p-2 border ${
-              errors.otp ? "border-red-500" : "border-gray-300"
-            } rounded-md`}
-            placeholder="Enter the 6-digit OTP"
             value={otp}
-            onChange={(e) => setOtp(e.target.value)}
+            onChange={(e) => {
+              setOtp(e.target.value);
+              setError("");
+            }}
+            className="block w-full p-2 mb-2 border rounded-lg"
+            placeholder="Enter OTP"
           />
-          {errors.otp && <p className="text-red-500 text-sm mt-1">{errors.otp}</p>}
-        </div>
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600"
-        >
-          Verify OTP
-        </button>
-        <button
-          type="button"
-          onClick={() => setIsForgotPassword(false)}
-          className="mt-4 text-blue-600 underline hover:text-blue-800"
-        >
-          Back to Login
-        </button>
-      </form>
-    </>
+          {error && <p className="text-sm text-red-500">{error}</p>}
+          <button
+            type="submit"
+            className="w-full py-2 mt-2 font-semibold text-white bg-blue-500 rounded-lg"
+          >
+            Verify OTP
+          </button>
+        </form>
+
+        {toast && (
+          <div className="fixed top-5 right-5 bg-blue-600 text-white px-4 py-2 rounded-md">
+            <span className="mr-2  bg-white rounded-3xl ">✔</span> {toast}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
-
-
 
 export default VerifyOtp;

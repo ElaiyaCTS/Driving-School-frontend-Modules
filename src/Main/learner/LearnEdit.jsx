@@ -144,9 +144,12 @@ const LearEdit = () => {
     }
   };
 
+
   const renderInput = (name, label, type = "text") => (
-    <div className="relative w-full ">
-      <input type={type} id={name} placeholder=" " {...register(name)} className={inputClass} />
+    <div className="relative w-full "  style={{ display: name === "password" ? "none" : "block" }}>
+      <input type={type} id={name}  placeholder=" " {...register(name)}
+     // 👈 disable username
+      className={`${inputClass} ${name === "username" ? "bg-gray-100 cursor-not-allowed" : ""}`} disabled={name === "username"} />
       <label htmlFor={name} className={labelClass}>{label}</label>
       {errors[name] && <p className="mt-1 text-sm text-red-500">{errors[name].message}</p>}
     </div>

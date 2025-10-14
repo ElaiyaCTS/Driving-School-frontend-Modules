@@ -142,6 +142,7 @@ const [showConfirmPassword, setShowConfirmPassword] = useState(false);
       setOldPassword("");
       setNewPassword("");
       setConfirmPassword("");
+      setTimeout(() => setPasswordSuccess(""), 1600); // auto-close
       setTimeout(() => setShowChangePasswordModal(false), 1500); // auto-close
     } catch (err) {
       setPasswordError(err.response?.data?.message || "Something went wrong");
@@ -501,7 +502,7 @@ const [showConfirmPassword, setShowConfirmPassword] = useState(false);
           <button
             type="button"
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded hover:bg-gray-300"
-            onClick={() => setShowChangePasswordModal(false)}
+            onClick={() =>{ setShowChangePasswordModal(false);setPasswordSuccess("");setPasswordError(""); setOldPassword(""); setNewPassword(""); setConfirmPassword("");}}
           >
             Cancel
           </button>

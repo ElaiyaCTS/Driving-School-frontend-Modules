@@ -239,12 +239,17 @@ const InsEdit = () => {
 
         <div className="grid grid-cols-1 gap-4 mt-8 md:grid-cols-2 gap-y-10">
           {["username", "password"].map((id) => (
-            <div className="relative" key={id}>
+            <div className="relative"  
+            
+            style={{ display: id === "password" ? "none" : "block" }} key={id}>
               <input
+            //   style={{ display: id === "password" ? "none" : "block" }}
+              disabled={id === "username"}
                 type={id === "password" ? "password" : "text"}
                 {...register(id)}
                 placeholder=" "
-                className="peer w-full px-2.5 pb-2.5 pt-4 text-sm text-gray-900 bg-transparent border border-gray-300 rounded-md focus:outline-none focus:ring-0 focus:border-blue-500"
+
+              className={` peer w-full px-2.5 pb-2.5 pt-4 text-sm text-gray-900 bg-transparent border border-gray-300 rounded-md focus:outline-none focus:ring-0 focus:border-blue-500 ${id === "username" ? "bg-gray-100 cursor-not-allowed" : ""}`}
               />
               <label htmlFor={id} className="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1">
                 {id.charAt(0).toUpperCase() + id.slice(1)}

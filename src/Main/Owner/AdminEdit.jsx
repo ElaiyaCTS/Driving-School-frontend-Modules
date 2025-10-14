@@ -302,12 +302,17 @@ const AdminEdit = () => {
         {/* Login Info */}
         <div className="grid grid-cols-1 gap-4 mt-8 md:grid-cols-2 gap-y-10">
           {["username", "password"].map((id) => (
-            <div className="relative" key={id}>
-              <input
-                type={id === "password" ? "text" : "text"}
+            <div className="relative" 
+            style={{ display: id === "password" ? "none" : "block" }} key={id}>
+    
+                <input
+            //   style={{ display: id === "password" ? "none" : "block" }}
+              disabled={id === "username"}
+                type={id === "password" ? "password" : "text"}
                 {...register(id)}
                 placeholder=" "
-                className="peer w-full px-2.5 pb-2.5 pt-4 text-sm text-gray-900 bg-transparent border border-gray-300 rounded-md focus:outline-none focus:ring-0 focus:border-blue-500"
+
+              className={` peer w-full px-2.5 pb-2.5 pt-4 text-sm text-gray-900 bg-transparent border border-gray-300 rounded-md focus:outline-none focus:ring-0 focus:border-blue-500 ${id === "username" ? "bg-gray-100 cursor-not-allowed" : ""}`}
               />
               <label
                 htmlFor={id}
