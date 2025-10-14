@@ -145,7 +145,7 @@ const LearEdit = () => {
   };
 
   const renderInput = (name, label, type = "text") => (
-    <div className="relative w-full">
+    <div className="relative w-full ">
       <input type={type} id={name} placeholder=" " {...register(name)} className={inputClass} />
       <label htmlFor={name} className={labelClass}>{label}</label>
       {errors[name] && <p className="mt-1 text-sm text-red-500">{errors[name].message}</p>}
@@ -496,7 +496,7 @@ const renderFileInput = (name, label) => {
           {renderInput("licenseNumber", "License Number")}
           {renderInput("llrNumber", "LLR Number")}
           {renderInput("username", "Username")}
-          {renderInput("password", "Password")}
+          {/* {renderInput("password", "Password")} */}
         </div>
 
              <div className="flex flex-col mt-6 space-y-4 md:flex-row md:justify-end md:space-y-0 md:space-x-4">
