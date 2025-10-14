@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,Link } from "react-router-dom";
 import { URL } from "../App";
 import axios from "axios";
 axios.defaults.withCredentials = true;
@@ -236,9 +236,12 @@ setTimeout(() => {
           </div>
 
           <div className="flex justify-end">
-            <button type="button" className="text-sm text-blue-500">
+             <Link to="/ForgotPassword" className="text-sm text-blue-500"> 
+             Forgot Password?</Link>
+
+            {/* <button type="button" className="text-sm text-blue-500">
               Forgot Password?
-            </button>
+            </button> */}
           </div>
 
           {isLoad ? (

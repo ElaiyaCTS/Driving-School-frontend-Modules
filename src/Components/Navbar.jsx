@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import { Link, useNavigate } from "react-router-dom";
 import { URL } from "../App";
@@ -13,11 +14,13 @@ import {
   getBranchSession,
 } from "./utils/BranchCookie.jsx";
 import userSwitch from "../assets/userswitch.png";
+import branchHeaders from "./utils/headers.jsx";
 
 function Navbar({ setSidebarOpen, sidebarOpen }) {
   const { role, user, clearAuthState } = useRole();
 
   const navigate = useNavigate();
+
   const [img, setImg] = useState(null);
   const [isLogin, setIsLogin] = useState({
     Name: null,
@@ -101,6 +104,48 @@ function Navbar({ setSidebarOpen, sidebarOpen }) {
         // optionally redirect to a fallback
         navigate("/");
         break;
+    }
+  };
+
+  // Inside Navbar component
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState("");
+const [showOldPassword, setShowOldPassword] = useState(false);
+const [showNewPassword, setShowNewPassword] = useState(false);
+const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+
+    if (newPassword !== confirmPassword) {
+      setPasswordError("New password and confirm password do not match.");
+      setPasswordSuccess("");
+      return;
+    }
+
+    try {
+      const response = await axios.post(
+        `${URL}/api/user/change-password-after-login`,
+        {
+          oldPassword,
+          newPassword,
+        },
+     branchHeaders() );
+     
+
+      setPasswordSuccess(response.data.message);
+      setPasswordError("");
+      setOldPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setTimeout(() => setShowChangePasswordModal(false), 1500); // auto-close
+    } catch (err) {
+      setPasswordError(err.response?.data?.message || "Something went wrong");
+      setPasswordSuccess("");
     }
   };
 
@@ -231,12 +276,23 @@ function Navbar({ setSidebarOpen, sidebarOpen }) {
                   <button
                     onClick={() => {
                       handleMyProfile();
-                      setDropdownOpen(false); 
+                      setDropdownOpen(false);
                     }}
                     className="flex items-center w-full px-4 py-2 text-sm text-left text-gray-800 border-t border-gray-300 test-bold gap-x-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-red-400"
                   >
                     My Profile
                   </button>
+
+                  <button
+                    onClick={() => {
+                      setShowChangePasswordModal(true);
+                      setDropdownOpen(false);
+                    }}
+                    className="flex items-center w-full px-4 py-2 text-sm text-left text-gray-800 border-t border-gray-300 test-bold gap-x-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-red-400"
+                  >
+                    Change Password
+                  </button>
+
                   <button
                     onClick={() => {
                       setDropdownOpen(false);
@@ -367,6 +423,156 @@ function Navbar({ setSidebarOpen, sidebarOpen }) {
           </div>
         </div>
       )}
+
+      {/* ✅ Change Password Modal */}
+      {showChangePasswordModal && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg dark:bg-gray-700">
+      <h3 className="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">
+        Change Password
+      </h3>
+
+      {passwordError && (
+        <p className="mb-2 text-sm text-red-500">{passwordError}</p>
+      )}
+      {passwordSuccess && (
+        <p className="mb-2 text-sm text-green-600">{passwordSuccess}</p>
+      )}
+
+      <form onSubmit={handleChangePassword}>
+        {/* Old Password */}
+        <div className="relative mb-2">
+          <input
+            type={showOldPassword ? "text" : "password"}
+            placeholder="Old Password"
+            value={oldPassword}
+            onChange={(e) => setOldPassword(e.target.value)}
+            className="w-full p-2 border rounded"
+            required
+          />
+          <button
+            type="button"
+            className="absolute text-gray-600 right-2 top-2"
+            onClick={() => setShowOldPassword(!showOldPassword)}
+          >
+            {/* {showOldPassword ? "Hide" : "Show"} */}
+          </button>
+        </div>
+
+        {/* New Password */}
+        <div className="relative mb-2">
+          <input
+            type={showNewPassword ? "text" : "password"}
+            placeholder="New Password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            className="w-full p-2 border rounded"
+            required
+          />
+          <button
+            type="button"
+            className="absolute text-gray-600 right-2 top-2"
+            onClick={() => setShowNewPassword(!showNewPassword)}
+          >
+            {/* {showNewPassword ? "Hide" : "Show"} */}
+          </button>
+        </div>
+
+        {/* Confirm New Password */}
+        <div className="relative mb-4">
+          <input
+            type={showConfirmPassword ? "text" : "password"}
+            placeholder="Confirm New Password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            className="w-full p-2 border rounded"
+            required
+          />
+          <button
+            type="button"
+            className="absolute text-gray-600 right-2 top-2"
+            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+          >
+            {/* {showConfirmPassword ? "Hide" : "Show"} */}
+          </button>
+        </div>
+
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded hover:bg-gray-300"
+            onClick={() => setShowChangePasswordModal(false)}
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-800"
+          >
+            Change
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+)}
+
+      {/* {showChangePasswordModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg dark:bg-gray-700">
+            <h3 className="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">
+              Change Password
+            </h3>
+            {passwordError && (
+              <p className="mb-2 text-sm text-red-500">{passwordError}</p>
+            )}
+            {passwordSuccess && (
+              <p className="mb-2 text-sm text-green-600">{passwordSuccess}</p>
+            )}
+            <form onSubmit={handleChangePassword}>
+              <input
+                type="password"
+                placeholder="Old Password"
+                value={oldPassword}
+                onChange={(e) => setOldPassword(e.target.value)}
+                className="w-full p-2 mb-2 border rounded"
+                required
+              />
+              <input
+                type="password"
+                placeholder="New Password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="w-full p-2 mb-2 border rounded"
+                required
+              />
+              <input
+                type="password"
+                placeholder="Confirm New Password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full p-2 mb-4 border rounded"
+                required
+              />
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded hover:bg-gray-300"
+                  onClick={() => setShowChangePasswordModal(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-800"
+                >
+                  Change
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )} */}
     </React.Fragment>
   );
 }
